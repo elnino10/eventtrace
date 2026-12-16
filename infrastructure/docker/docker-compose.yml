@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: eventtrace-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: eventtrace
+      POSTGRES_PASSWORD: local_dev_password
+      POSTGRES_DB: eventtrace_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - eventtrace_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  eventtrace_postgres_data:
