@@ -1,6 +1,6 @@
 import {
   Entity,
-  PrimaryGeneratedColumn,
+  PrimaryColumn,
   Column,
   CreateDateColumn,
   UpdateDateColumn,
@@ -8,7 +8,9 @@ import {
 
 @Entity('organisations')
 export class Organisation {
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryColumn('uuid', {
+    default: () => 'gen_random_uuid()',
+  })
   id!: string;
 
   @Column({ type: 'varchar', length: 150 })
