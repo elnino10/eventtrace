@@ -3,10 +3,11 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { UsersService } from './users.service';
 import { User } from './entities/user.entity';
+import { PasswordHasherService } from './password-hasher.service';
 
 @Module({
   imports: [TypeOrmModule.forFeature([User])],
-  providers: [UsersService],
+  providers: [UsersService, PasswordHasherService],
   exports: [UsersService],
 })
 export class UsersModule {}
