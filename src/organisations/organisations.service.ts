@@ -4,6 +4,7 @@ import { IsNull, Repository } from 'typeorm';
 
 import { Organisation } from './entities/organisation.entity';
 import { CreateOrganisationDto } from './dto/create-organisation.dto';
+import { PaginationQueryDto } from './dto/pagination-query.dto';
 
 @Injectable()
 export class OrganisationsService {
@@ -12,9 +13,9 @@ export class OrganisationsService {
     private readonly organisationRepository: Repository<Organisation>,
   ) {}
 
-  async create(dto: CreateOrganisationDto): Promise<Organisation> {
+  async create(body: CreateOrganisationDto): Promise<Organisation> {
     const organisation = this.organisationRepository.create({
-      name: dto.name,
+      name: body.name,
     });
     return this.organisationRepository.save(organisation);
   }
@@ -34,11 +35,11 @@ export class OrganisationsService {
     return organisation;
   }
 
-  async findAll(page = 1, limit = 10) {
+  async findAll(query: PaginationQueryDto) {
     const [organisations, total] =
       await this.organisationRepository.findAndCount({
-        skip: (page - 1) * limit,
-        take: limit,
+        skip: (query.page - 1) * query.limit,
+        take: query.limit,
         order: {
           createdAt: 'DESC',
         },
@@ -50,9 +51,9 @@ export class OrganisationsService {
     return {
       metadata: {
         total,
-        page,
-        limit,
-        totalPages: Math.ceil(total / limit),
+        page: query.page,
+        limit: query.limit,
+        totalPages: Math.ceil(total / query.limit),
       },
       data: organisations,
     };

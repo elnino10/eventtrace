@@ -8,13 +8,13 @@ export class OrganisationsController {
   constructor(private readonly organisationsService: OrganisationsService) {}
 
   @Post()
-  async create(@Body() dto: CreateOrganisationDto) {
-    return this.organisationsService.create(dto);
+  async create(@Body() body: CreateOrganisationDto) {
+    return this.organisationsService.create(body);
   }
 
   @Get()
   async findAll(@Query() query: PaginationQueryDto) {
-    return this.organisationsService.findAll(query.page, query.limit);
+    return this.organisationsService.findAll(query);
   }
 
   @Get(':id')

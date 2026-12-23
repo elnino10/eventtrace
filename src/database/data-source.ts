@@ -4,6 +4,7 @@ import { join } from 'path';
 
 import { Organisation } from '../organisations/entities/organisation.entity';
 import { User } from '../users/entities/user.entity';
+import { OrganisationMembership } from '../organisation-memberships/entities/organisation-memberships.entity';
 
 export const AppDataSource = new DataSource({
   type: 'postgres',
@@ -16,7 +17,7 @@ export const AppDataSource = new DataSource({
   migrationsRun: false,
   logging: false,
   // entities: [join(__dirname, '../**/*.entities/**/*.{ts,js}')],
-  entities: [Organisation, User],
+  entities: [Organisation, User, OrganisationMembership],
   migrations: [join(__dirname, 'migrations/**/*.{ts,js}')],
   subscribers: [],
 });
